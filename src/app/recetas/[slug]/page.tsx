@@ -5,19 +5,10 @@ import { SmartImage } from "@/components/SmartImage";
 import { RecipeCard } from "@/components/RecipeCard";
 import { getRecetas, getRecetaBySlug } from "@/lib/supabase/queries";
 
-export const revalidate = 300;
-export const dynamicParams = true;
-
 // Ruta dinámica 1: /recetas/[slug]
-// Pre-genera las páginas de las recetas existentes en tiempo de build.
-export async function generateStaticParams() {
-  try {
-    const recetas = await getRecetas();
-    return recetas.map((receta) => ({ slug: receta.slug }));
-  } catch {
-    return [];
-  }
-}
+// ISR: cada página se renderiza bajo demanda la primera vez y se cachea
+// 5 minutos. Un slug inexistente ejecuta notFound() -> HTTP 404 real.
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

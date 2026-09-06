@@ -2,24 +2,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RecipeCard } from "@/components/RecipeCard";
-import {
-  getCategorias,
-  getCategoriaBySlug,
-  getRecetas,
-} from "@/lib/supabase/queries";
-
-export const revalidate = 300;
-export const dynamicParams = true;
+import { getCategoriaBySlug, getRecetas } from "@/lib/supabase/queries";
 
 // Ruta dinámica 2: /categorias/[slug]
-export async function generateStaticParams() {
-  try {
-    const categorias = await getCategorias();
-    return categorias.map((categoria) => ({ slug: categoria.slug }));
-  } catch {
-    return [];
-  }
-}
+// ISR: render bajo demanda + cache de 5 min. Slug inexistente -> HTTP 404.
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

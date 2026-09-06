@@ -4,6 +4,8 @@ Landing page de recetas de cocina casera construida con **Next.js 16 (App Router
 
 > Proyecto de la actividad evaluada *"Dominio del App Router y Gestión de Datos"* — KODIGO.
 
+**🔗 Sitio en producción:** https://sazon-recetario.vercel.app
+
 ---
 
 ## ✨ Descripción del proyecto
@@ -33,8 +35,7 @@ Todo el contenido proviene de dos tablas en Supabase (`categorias` y `recetas`) 
 ### Decisiones de arquitectura
 
 - **Server Components por defecto.** Las lecturas a Supabase ocurren en el servidor (`src/lib/supabase/queries.ts`), nunca en el navegador. El único Client Component es `SmartImage` (maneja el fallback de imágenes) y `error.tsx`.
-- **ISR.** Cada página declara `export const revalidate = 300`, de modo que se regenera como máximo cada 5 minutos.
-- **Rutas dinámicas con `generateStaticParams`.** Las páginas de recetas y categorías existentes se pre-renderizan en el build; las nuevas se generan bajo demanda (`dynamicParams = true`).
+- **ISR.** Cada página declara `export const revalidate = 300`: se renderiza bajo demanda la primera vez y se cachea 5 minutos. Un slug inexistente ejecuta `notFound()` y devuelve un **HTTP 404** real.
 - **Estados de carga y error.** Hay archivos `loading.tsx` (skeletons) y `error.tsx` / `not-found.tsx` siguiendo las convenciones del App Router.
 
 ---

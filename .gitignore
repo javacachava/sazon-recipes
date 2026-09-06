@@ -34,3 +34,4 @@ yarn-error.log*
 
 # lockfile de bun (Vercel usa npm)
 bun.lock
+.env*
