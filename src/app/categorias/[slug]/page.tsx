@@ -49,8 +49,8 @@ export default async function CategoriaDetallePage({
       </nav>
 
       <header className="flex flex-col items-start gap-5 rounded-3xl border border-stone-200 bg-linear-to-br from-amber-50 to-rose-50 p-8 sm:flex-row sm:items-center">
-        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-white text-4xl shadow-sm">
-          {categoria.emoji ?? "🍽️"}
+        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-white font-serif text-3xl font-semibold text-orange-800 shadow-sm">
+          {categoria.nombre.charAt(0)}
         </span>
         <div>
           <h1 className="font-serif text-3xl font-semibold text-stone-900 sm:text-4xl">

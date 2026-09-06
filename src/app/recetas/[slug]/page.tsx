@@ -73,7 +73,6 @@ export default async function RecetaDetallePage({
         <SmartImage
           src={receta.imagen_url}
           alt={receta.titulo}
-          emoji={receta.categoria?.emoji}
           className="aspect-[4/3] w-full rounded-3xl border border-stone-200"
         />
 
@@ -83,7 +82,7 @@ export default async function RecetaDetallePage({
               href={`/categorias/${receta.categoria.slug}`}
               className="w-fit rounded-full bg-orange-50 px-3 py-1 text-sm font-medium text-orange-700"
             >
-              {receta.categoria.emoji} {receta.categoria.nombre}
+              {receta.categoria.nombre}
             </Link>
           )}
 

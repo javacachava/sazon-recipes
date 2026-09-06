@@ -8,7 +8,7 @@ export function Footer() {
         Proyecto educativo — Next.js 16 (App Router) + Supabase.
       </p>
       <p className="mt-1">
-        © {new Date().getFullYear()} · Hecho con 🧡 para Kodigo.
+        {new Date().getFullYear()} · Hecho para Kodigo.
       </p>
     </footer>
   );

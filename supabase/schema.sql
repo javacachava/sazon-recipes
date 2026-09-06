@@ -26,7 +26,6 @@ create table public.categorias (
   slug        text not null unique,
   nombre      text not null,
   descripcion text,
-  emoji       text default '🍽️',
   created_at  timestamptz not null default now()
 );
 
@@ -86,13 +85,13 @@ create policy "Lectura pública de recetas"
 -- ============================================================================
 --  Datos de ejemplo — 6 categorías
 -- ============================================================================
-insert into public.categorias (slug, nombre, descripcion, emoji) values
-  ('desayunos',      'Desayunos',      'Para empezar el día con energía.',     '🥞'),
-  ('ensaladas',      'Ensaladas',      'Frescas, rápidas y llenas de color.',  '🥗'),
-  ('platos-fuertes', 'Platos fuertes', 'Recetas para la comida principal.',    '🍝'),
-  ('sopas',          'Sopas',          'Reconfortantes en cualquier época.',   '🍜'),
-  ('postres',        'Postres',        'El broche dulce de cualquier comida.', '🍫'),
-  ('vegetariano',    'Vegetariano',    'Sin carne y sin renunciar al sabor.',  '🌱');
+insert into public.categorias (slug, nombre, descripcion) values
+  ('desayunos',      'Desayunos',      'Para empezar el día con energía.'),
+  ('ensaladas',      'Ensaladas',      'Frescas, rápidas y llenas de color.'),
+  ('platos-fuertes', 'Platos fuertes', 'Recetas para la comida principal.'),
+  ('sopas',          'Sopas',          'Reconfortantes en cualquier época.'),
+  ('postres',        'Postres',        'El broche dulce de cualquier comida.'),
+  ('vegetariano',    'Vegetariano',    'Sin carne y sin renunciar al sabor.');
 
 -- ============================================================================
 --  Datos de ejemplo — 12 recetas

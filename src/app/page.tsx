@@ -59,7 +59,7 @@ export default async function HomePage() {
             href="/recetas"
             className="hidden shrink-0 text-sm font-medium text-orange-700 hover:underline sm:block"
           >
-            Ver todas →
+            Ver todas
           </Link>
         </div>
 

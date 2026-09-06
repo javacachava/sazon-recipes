@@ -5,7 +5,6 @@ export type Categoria = {
   slug: string;
   nombre: string;
   descripcion: string | null;
-  emoji: string | null;
   created_at: string;
 };
 

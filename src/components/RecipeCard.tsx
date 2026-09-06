@@ -11,7 +11,6 @@ export function RecipeCard({ receta }: { receta: RecetaConCategoria }) {
       <SmartImage
         src={receta.imagen_url}
         alt={receta.titulo}
-        emoji={receta.categoria?.emoji}
         className="aspect-[4/3] w-full"
       />
 
