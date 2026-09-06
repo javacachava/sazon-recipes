@@ -6,9 +6,9 @@ import { RecipeCard } from "@/components/RecipeCard";
 import { getRecetas, getRecetaBySlug } from "@/lib/supabase/queries";
 
 // Ruta dinámica 1: /recetas/[slug]
-// ISR: cada página se renderiza bajo demanda la primera vez y se cachea
-// 5 minutos. Un slug inexistente ejecuta notFound() -> HTTP 404 real.
-export const revalidate = 300;
+// Render dinámico en el servidor por petición: la lectura a Supabase ocurre
+// en cada request y un slug inexistente ejecuta notFound() -> HTTP 404 real.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
