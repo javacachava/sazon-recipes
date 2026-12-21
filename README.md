@@ -2,7 +2,7 @@
 
 Landing page de recetas de cocina casera construida con **Next.js 16 (App Router)** y **Supabase** como base de datos serverless. Los datos se leen desde Supabase en **Server Components** y las páginas de recetas y categorías se generan mediante **rutas dinámicas**.
 
-> Proyecto de la actividad evaluada *"Dominio del App Router y Gestión de Datos"* — KODIGO.
+> Recetario con rutas dinámicas del App Router y datos en Supabase (Server Components, RLS e ISR).
 
 **Sitio en producción:** https://sazon-recetario.vercel.app
 
@@ -84,8 +84,8 @@ supabase/
 ### 1. Clonar e instalar dependencias
 
 ```bash
-git clone https://github.com/javacachava/sazon-recetario.git
-cd sazon-recetario
+git clone https://github.com/javacachava/sazon-recipes.git
+cd sazon-recipes
 
 npm install      # o: pnpm install / bun install
 ```
@@ -156,9 +156,9 @@ Si faltan las dos primeras, la app no se rompe: muestra un aviso y estados vací
 
 ---
 
-## Checklist de la actividad
+## Características técnicas
 
-| Requisito | Dónde |
+| Característica | Dónde |
 |-----------|-------|
 | Next.js 16+ con App Router | Todo `src/app/` |
 | Supabase como backend serverless | `src/lib/supabase/*`, `supabase/schema.sql` |
